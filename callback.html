@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Callback OAuth — RADAR CLIPPER IA</title><link rel="stylesheet" href="style.css"></head><body>
+<nav><a href="index.html">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></nav>
+<h1>OAuth callback</h1>
+<p>This page is the redirect URI used when the operator connects their own TikTok account to RADAR CLIPPER IA. It stores and sends nothing: everything shown below stays in this browser tab.</p>
+<div id="vacio"><p>No authorization response here. This page is only used when connecting an account from the app.</p></div>
+<div id="datos" hidden>
+<p id="estado"></p>
+<h2>Full URL</h2><textarea id="url" rows="4" readonly style="width:100%"></textarea><p><button id="cu">Copy URL</button></p>
+<h2>Authorization code</h2><textarea id="cod" rows="2" readonly style="width:100%"></textarea><p><button id="cc">Copy code</button></p>
+<p>Operator: paste the full URL in the app's manual connection step on your own computer.</p>
+</div>
+<footer><a href="index.html">Home</a></footer>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), code=q.get("code"), err=q.get("error");
+  if(!code&&!err)return;
+  document.getElementById("vacio").hidden=true; document.getElementById("datos").hidden=false;
+  document.getElementById("estado").textContent=err?("Authorization failed: "+err+" "+(q.get("error_description")||"")):"Authorization received. Copy it now; do not share it.";
+  document.getElementById("url").value=location.href; document.getElementById("cod").value=code||"";
+  function cp(b,i){document.getElementById(b).onclick=function(){var t=document.getElementById(i);t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand("copy")});this.textContent="Copied"}}
+  cp("cu","url");cp("cc","cod");
+})();
+</script>
+</body></html>
